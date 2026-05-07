@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FoodieSnap - Restaurant Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#1e1b17",
+                        "primary-fixed": "#ffdbd0",
+                        "on-background": "#161d1f",
+                        "outline-variant": "#e1bfb5",
+                        "inverse-on-surface": "#ebf2f4",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#2b1700",
+                        "surface": "#f4fafd",
+                        "on-surface": "#161d1f",
+                        "tertiary-fixed-dim": "#ffb961",
+                        "secondary-fixed-dim": "#ccc6be",
+                        "tertiary-container": "#d78800",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#dde4e6",
+                        "on-surface-variant": "#594139",
+                        "primary-fixed-dim": "#ffb59d",
+                        "error-container": "#ffdad6",
+                        "background": "#f4fafd",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#663e00",
+                        "surface-tint": "#ab3500",
+                        "secondary": "#625e58",
+                        "surface-container-low": "#eef5f7",
+                        "on-primary-fixed": "#390c00",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#e8e1da",
+                        "surface-dim": "#d4dbdd",
+                        "secondary-container": "#e5dfd7",
+                        "primary-container": "#ff6b35",
+                        "outline": "#8d7168",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#832600",
+                        "on-secondary-fixed-variant": "#4a4641",
+                        "tertiary-fixed": "#ffddb9",
+                        "surface-container": "#e8eff1",
+                        "inverse-primary": "#ffb59d",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#2b3234",
+                        "primary": "#ab3500",
+                        "on-secondary-container": "#66625c",
+                        "surface-bright": "#f4fafd",
+                        "surface-container-high": "#e2e9ec",
+                        "on-primary-container": "#5f1900",
+                        "surface-variant": "#dde4e6",
+                        "on-error": "#ffffff",
+                        "tertiary": "#865300",
+                        "on-tertiary-container": "#492b00"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "md": "16px",
+                        "base": "8px",
+                        "container-margin": "16px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "label-lg": ["Plus Jakarta Sans"],
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f4fafd;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- Top App Bar -->
+<header class="bg-surface sticky top-0 z-[60] shadow-[0_4px_20px_-5px_rgba(171,53,0,0.1)] w-full max-w-md mx-auto h-16 flex justify-between items-center px-gutter">
+<button class="material-symbols-outlined text-primary hover:bg-primary-container/10 rounded-full transition-colors p-2 active:scale-95 transition-transform duration-200">
+            arrow_back
+        </button>
+<span class="font-headline-lg text-headline-lg font-bold text-primary">FoodieSnap</span>
+<div class="h-8 w-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden active:scale-95 transition-transform duration-200">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a friendly young adult with a warm smile, set against a softly blurred minimalist studio background. The lighting is high-key and clean, reflecting a modern light-mode design aesthetic. The color palette is composed of soft creams and bright whites, aligning with the warm, culinary-focused brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwikGYdmn9nC0n0OWLAa-PoQlayL0BT3UEr5nZ7zT8t_P5Q7syRef4bHpazvRmy1szdqMk1SbmsNy6MM6S_xC2oJHILXILvipJECbHr5qyHUA-7vzubB6IJc3oQglbgrsS41yo1Mi0OZTRPscwnRfvq3uGIhaD3O1WsiWG88Wf6vS4Kmv1aM1gQ8F6HYDCSCidQB2OO_6JH2OfFTD6Xr71W0PgRJdhGQxYrb0SP3cqKUmEeavT7dLPdieWMvaDt5KZAcvv2qQLyj4n"/>
+</div>
+</header>
+<main class="max-w-md mx-auto pb-32">
+<!-- Hero Section -->
+<div class="relative w-full h-[300px]">
+<img alt="Restaurant Hero" class="w-full h-full object-cover" data-alt="A high-angle, professional photograph of a vibrant, gourmet dinner table setting in a sunlit, modern bistro. The scene features beautifully plated Mediterranean dishes with fresh herbs, artisanal breads, and sparkling glassware. Warm afternoon sunlight streams through large windows, creating soft shadows and a cozy, inviting atmosphere. The color palette is rich with natural greens, deep oranges, and soft cream tones, embodying the culinary discovery theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4DPnYRgCdA90xe7cGw5p4FXC7anUR5_xoEpUj8dcKQj1MoNral3x9krpxZEi2ZAkXo53zy-CR3fJoVTiie2ZkMYHXhEvUIsYIxgMjX63ZuDAHUQK6Tw2PE4kCY5EfAKz5ROCnlYhl1-4acHUYQ3U0betMLhdwRPLyrQdKOEUxy8KbXg_3Ng8t3U3B_eOsAOlL4VYpSfr9MEw-RV5ANzo9VDjerqMAvEhk87GoHo-Pgea84w3J06f5SSPEaE9Y-GPzjaB7yzw_t0Sn"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+<div class="absolute bottom-md left-md right-md flex justify-between items-end">
+<div class="bg-surface-container-lowest/90 backdrop-blur-md rounded-xl px-md py-sm shadow-lg">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-tertiary text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-lg text-label-lg text-on-surface">4.8</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">(120+ reviews)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Restaurant Info -->
+<section class="px-gutter pt-lg">
+<h1 class="font-headline-xl text-headline-xl text-on-surface">Osteria della Luce</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Authentic Italian • Handmade Pasta • $$-$$$</p>
+<div class="flex items-start gap-sm mt-md">
+<span class="material-symbols-outlined text-primary mt-1">location_on</span>
+<p class="font-body-md text-body-md text-on-surface">124 Via Roma, Trastevere, Rome, Italy</p>
+</div>
+<!-- Quick Actions -->
+<div class="grid grid-cols-2 gap-md mt-lg">
+<button class="flex items-center justify-center gap-sm bg-primary text-on-primary font-label-lg text-label-lg py-md rounded-xl shadow-[0_4px_12px_rgba(171,53,0,0.2)] active:scale-95 transition-transform">
+<span class="material-symbols-outlined">call</span>
+                    Call
+                </button>
+<button class="flex items-center justify-center gap-sm bg-surface-container-lowest border border-outline-variant text-on-surface font-label-lg text-label-lg py-md rounded-xl active:scale-95 transition-transform shadow-sm">
+<span class="material-symbols-outlined">map</span>
+                    Map
+                </button>
+</div>
+</section>
+<!-- Bento Style Highlights -->
+<section class="px-gutter pt-xl">
+<div class="grid grid-cols-2 gap-md">
+<div class="bg-secondary-container/30 p-md rounded-xl flex flex-col gap-sm">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Open Now</span>
+<span class="font-label-lg text-label-lg text-on-surface">Until 11:00 PM</span>
+</div>
+<div class="bg-tertiary-fixed/30 p-md rounded-xl flex flex-col gap-sm">
+<span class="material-symbols-outlined text-tertiary">workspace_premium</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Vibe</span>
+<span class="font-label-lg text-label-lg text-on-surface">Romantic &amp; Cozy</span>
+</div>
+</div>
+</section>
+<!-- Extracted Menu Section -->
+<section class="pt-xl">
+<div class="px-gutter flex items-center justify-between mb-md">
+<h2 class="font-headline-md text-headline-md text-on-surface">Extracted Menu</h2>
+<button class="text-primary font-label-lg text-label-lg">View All</button>
+</div>
+<div class="flex gap-md overflow-x-auto px-gutter hide-scrollbar">
+<!-- Menu Item 1 -->
+<div class="min-w-[200px] bg-surface-container-lowest rounded-xl shadow-[0_2px_10px_rgba(171,53,0,0.05)] overflow-hidden border border-surface-container">
+<img alt="Pasta" class="w-full h-32 object-cover" data-alt="A close-up, appetizing shot of a steaming plate of fresh carbonara pasta. The creamy sauce is perfectly emulsified, topped with crispy guanciale and a generous dusting of pecorino cheese and black pepper. The lighting is soft and warm, emphasizing the textures of the food. The background is a rustic wooden table, maintaining the tactile and inviting culinary theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDC31ITDgv8Lv34PkHyBwfQXirp9RqYeS6zT-jL85eAiwdHlC6uzEBArgANOl77tU1HZeVC4BjI-13DCbtxLxO2CZgEpAWOBXsFYyrZyRsRLXX_-wkirwf-H-9dI2d7dO9TqDJQ8llzDS5voibPlWSM5xJNHgis7ywWPfiRry7vVjQBP_EFNpuVgMjmgoruhrb-qxEFT7FUM0HIxe-f-qBDICNL--xYnC_I4BMDYXOlo9Hnu6H7NQeFP4L6k3rTNG8_-4rDnH0fPrSn"/>
+<div class="p-md">
+<h3 class="font-label-lg text-label-lg text-on-surface">Carbonara Classica</h3>
+<p class="font-label-sm text-label-sm text-primary mt-xs">€14.00</p>
+</div>
+</div>
+<!-- Menu Item 2 -->
+<div class="min-w-[200px] bg-surface-container-lowest rounded-xl shadow-[0_2px_10px_rgba(171,53,0,0.05)] overflow-hidden border border-surface-container">
+<img alt="Pizza" class="w-full h-32 object-cover" data-alt="A top-down view of a classic Neapolitan Margherita pizza with a charred, airy crust, vibrant tomato sauce, melted mozzarella di bufala, and fresh basil leaves. The lighting is bright and clean, showcasing the fresh ingredients. The image is framed on a simple white marble surface, echoing the modern minimalist design style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU7pCpiJ7yUBPv5k3ybBNPqfH3qIn5bcZnlq3CLO915gz-ZxbhOeibAZeWOtgfC5TmrKQt6QljsOaw1-CNVKPoKyb2HOlDJTFPXC_nZxBMH0mCTOqu0ImKHdRfyMCnbfL-pgJyG9UjKk0L2ND56Qa51fDbYZ88deOHzW8_XlaT3oTxTNnYpAHH7uWBAahcBsE6T4cB5eyKt4uLykWGWCVfhIHFqS92SS0hx0CSpdtxqdp9EQcHF3pfaw9PelGrckVvmN-iacCOeybn"/>
+<div class="p-md">
+<h3 class="font-label-lg text-label-lg text-on-surface">Bufala Margherita</h3>
+<p class="font-label-sm text-label-sm text-primary mt-xs">€12.50</p>
+</div>
+</div>
+<!-- Menu Item 3 -->
+<div class="min-w-[200px] bg-surface-container-lowest rounded-xl shadow-[0_2px_10px_rgba(171,53,0,0.05)] overflow-hidden border border-surface-container">
+<img alt="Dessert" class="w-full h-32 object-cover" data-alt="A beautifully layered Tiramisu served in a glass bowl, dusted with high-quality cocoa powder. The layers of mascarpone cream and espresso-soaked ladyfingers are visible and inviting. The setting is a cozy café with warm, amber lighting that creates a decadent and optimistic mood, consistent with the brand's 'culinary discovery' identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDusIto0un1jUeCIj-gxblWAABaV-X5wG4OuOXOmyaVx6C9RefbADxe6NljLK9qNRoUiwuIG4_Qn0if8Y7oq92UPY-5Wh5uGpqhSFJ-Jlx3o2shYBfdGKpLiPCKhaXWAjRkVDFKFD8HTFENwE-AzKpJENQA6G9tH5CRsBfxwsa557yrxM4bnAkv83_dCTynv7mY62vz7o1nh1JN8rftP-BW8JpKgvpefBqZRVloljO8-n1HzIKkjrtWu-ICdvdUW85b2VNHnMh6MRM"/>
+<div class="p-md">
+<h3 class="font-label-lg text-label-lg text-on-surface">Grandma's Tiramisu</h3>
+<p class="font-label-sm text-label-sm text-primary mt-xs">€8.00</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Reviews Summary -->
+<section class="px-gutter pt-xl">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-md">Community Buzz</h2>
+<div class="space-y-md">
+<!-- Review 1 -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_15px_-5px_rgba(171,53,0,0.08)] border border-surface-container">
+<div class="flex items-center gap-sm mb-sm">
+<img alt="Reviewer" class="w-10 h-10 rounded-full object-cover" data-alt="A portrait of a cheerful woman in her late 20s, with a natural and approachable look. She is photographed in soft, outdoor natural light that creates a bright and knowledgeable persona. The image follows the design system's tactile warmth and minimalist photography standards." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhPB9ewqslz5c3ZsEZP29RJuOj59KJiEn5Q31S_wwIDGUtoQAfKCyDYALio8svgycGGTBwLCR52Ur1aTcMEg31gQIdjQNP6RO6NpJHISt3e_fpBSoI9_9fbEjCnEAIVbSytnZ7qR4sN7mjUQP5qi8wTP4J23qtUIxwNreYIpcxVQ-33-tKL-OYMmxkc9gckEe0FGo0Ud3UNcOIpZD9iX2620SptSg4rJH_t75VYfFDL1DnxAilQpiKXkLsaOG2uU_xuVUoPbESPkZL"/>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Elena Rossi</p>
+<div class="flex text-tertiary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">"The carbonara was life-changing! Perfectly al dente and the atmosphere is exactly what you want for a date night in Trastevere."</p>
+</div>
+<!-- Review 2 -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0_4px_15px_-5px_rgba(171,53,0,0.08)] border border-surface-container">
+<div class="flex items-center gap-sm mb-sm">
+<img alt="Reviewer" class="w-10 h-10 rounded-full object-cover" data-alt="A portrait of a sophisticated man in his 30s with a sharp, modern style. He is captured in a high-end restaurant environment with soft, warm interior lighting. The overall aesthetic is professional and inviting, mirroring the knowledgeable brand personality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEkGRapKbjGAoXy6T1SORQP9F49uxWlvBUwwnjMqtBXA_-suTGsjanAis8iCXF4G1Ogo9LsSeVps4--mPOr7PTr0NQEkkR3F_8IFcqnPWdAv7j12j_pa5--2wOf9E6-fP15LetAocpw3tOkR6ZTI6PN6Sv_RGGKLcqxBaOhTwjBl3AzM5-0oaggTitfNhiOvqs0khMJeZNiz_Sc6bew-Pm41iZQRLqd8XpugNzkm2fuWoOR2yGJQ8k0s8cU_418FF82vas7B1U6Hzl"/>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Marco V.</p>
+<div class="flex text-tertiary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[14px]">star</span>
+</div>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">"Incredible wine list and very knowledgeable staff. Make sure to book in advance as it gets very busy on weekends."</p>
+</div>
+</div>
+</section>
+</main>
+<!-- FAB: Share with Friends -->
+<button class="fixed bottom-24 right-md z-50 bg-primary-container text-on-primary-container h-14 w-14 rounded-2xl flex items-center justify-center shadow-[0_8px_30px_rgba(171,53,0,0.3)] hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined">share</span>
+</button>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-2 pb-safe bg-surface dark:bg-on-background shadow-[0_-4px_20px_-5px_rgba(171,53,0,0.15)] z-50 rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:bg-secondary-container/50 dark:hover:bg-secondary-fixed/10 rounded-xl transition-all active:scale-90 duration-150">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container dark:bg-on-primary-fixed-variant text-on-primary-container dark:text-primary-fixed rounded-xl px-4 py-1 active:scale-90 duration-150">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-sm text-label-sm">Search</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:bg-secondary-container/50 dark:hover:bg-secondary-fixed/10 rounded-xl transition-all active:scale-90 duration-150">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-sm text-label-sm">Scrap</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:bg-secondary-container/50 dark:hover:bg-secondary-fixed/10 rounded-xl transition-all active:scale-90 duration-150">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-sm text-label-sm">Shared</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:bg-secondary-container/50 dark:hover:bg-secondary-fixed/10 rounded-xl transition-all active:scale-90 duration-150">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</div>
+</nav>
+</body></html>
